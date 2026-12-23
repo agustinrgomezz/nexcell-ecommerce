@@ -1,0 +1,40 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class VentaCabecera extends Model 
+{ 
+    protected $table = 'ventas_cabecera'; 
+    protected $fillable = [
+        'usuario_id',
+        'estado',
+        'total',
+        'fecha_venta',
+
+        'codigo_postal',
+        'calle',
+        'numero',
+        'barrio',
+        'ciudad',
+        'provincia',
+        'metodo_pago',
+    ];
+    protected $casts = [ 
+        // convierte el campo a objeto Carbon para usar ->format() 
+        'fecha_venta' => 'datetime', 
+    ]; 
+    // Relación: una venta pertenece a un usuario 
+    public function usuario(){ 
+        return $this->belongsTo(Usuario::class, 'usuario_id'); 
+    } 
+    // Relación: una venta tiene muchos items 
+    public function detalles(){ 
+        return $this->hasMany(VentaDetalle::class, 'venta_id'); 
+    } 
+
+    public function scopeConfirmadas($query){
+        return $query->where('estado', 'confirmado');
+    }
+} 
