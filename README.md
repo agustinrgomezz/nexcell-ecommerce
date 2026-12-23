@@ -108,7 +108,7 @@ DB_HOST=127.0.0.1
 DB_PORT=3307
 DB_DATABASE=laravel_db
 DB_USERNAME=root
-DB_PASSWORD=Amir11022013
+DB_PASSWORD=Contraseña de la bdd
 ```
 
 Modificar los valores según la configuración local.
